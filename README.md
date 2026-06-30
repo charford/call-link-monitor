@@ -4,6 +4,12 @@ Call Link Monitor is a static, browser-based network quality monitor for video c
 
 It tracks browser-level request latency over time, highlights packet-loss-like failures, and gives a simple verdict for whether the current connection is likely to affect calls.
 
+## Live Demo
+
+```text
+https://charford.github.io/call-link-monitor/
+```
+
 ## Why Browser-Based?
 
 Browsers cannot send ICMP ping packets. Instead, this app repeatedly measures the time it takes to complete a lightweight `fetch()` request to a configurable HTTPS endpoint.
