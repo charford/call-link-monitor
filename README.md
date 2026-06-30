@@ -6,9 +6,7 @@ It tracks browser-level request latency over time, highlights packet-loss-like f
 
 ## Live Demo
 
-```text
-https://charford.github.io/call-link-monitor/
-```
+[Open Call Link Monitor](https://charford.github.io/call-link-monitor/)
 
 ## Why Browser-Based?
 
