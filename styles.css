@@ -1,0 +1,292 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0d0e;
+  --panel: #111417;
+  --panel-soft: #151a1d;
+  --ink: #e9f0ef;
+  --muted: #98a2a3;
+  --line: #2a3033;
+  --blue: #76a9ff;
+  --green: #58d68d;
+  --yellow: #f2c94c;
+  --orange: #f2994a;
+  --red: #ff6b6b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    var(--bg);
+  background-size: 100% 28px;
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 18px;
+  min-height: 100vh;
+  padding: 18px;
+}
+
+.monitor,
+.controls {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.monitor {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.prompt,
+h2 {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.prompt {
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(28px, 5vw, 54px);
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+.topbar p:not(.prompt),
+.note {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.verdict {
+  min-width: 154px;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  padding: 9px 12px;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.verdict-good {
+  color: var(--green);
+}
+
+.verdict-idle {
+  color: var(--muted);
+}
+
+.verdict-watch {
+  color: var(--yellow);
+}
+
+.verdict-unstable {
+  color: var(--orange);
+}
+
+.verdict-poor,
+.verdict-loss {
+  color: var(--red);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.stat {
+  min-width: 0;
+  background: var(--panel-soft);
+  padding: 13px 14px;
+}
+
+.stat span {
+  display: block;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.stat strong {
+  display: block;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: 21px;
+  line-height: 1.1;
+}
+
+.chart-panel {
+  position: relative;
+  min-height: 360px;
+  padding: 14px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: min(58vh, 560px);
+  min-height: 340px;
+  border: 1px solid var(--line);
+  background: #0c1012;
+}
+
+.event-panel {
+  border-top: 1px solid var(--line);
+  padding: 14px 16px 16px;
+}
+
+.event-panel h2 {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+#eventLog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 6px 16px;
+  max-height: 100px;
+  margin: 10px 0 0;
+  padding-left: 20px;
+  overflow: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.controls {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+}
+
+.control-row,
+.control-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.command-row {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.control-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 9px 10px;
+  color: var(--ink);
+  background: #0c1012;
+}
+
+input:focus {
+  outline: 1px solid var(--green);
+  border-color: var(--green);
+}
+
+button {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #0c1012;
+  color: var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+  text-transform: lowercase;
+}
+
+button:first-child {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+button:hover {
+  border-color: var(--green);
+}
+
+@media (max-width: 1000px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    order: -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding: 10px;
+  }
+
+  .topbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .verdict {
+    width: 100%;
+  }
+
+  .stats-grid,
+  .control-grid,
+  .command-row {
+    grid-template-columns: 1fr;
+  }
+}

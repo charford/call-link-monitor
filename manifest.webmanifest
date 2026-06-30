@@ -1,0 +1,17 @@
+{
+  "name": "Call Link Monitor",
+  "short_name": "Call Link Monitor",
+  "description": "Browser-based video call network monitor.",
+  "start_url": "/call-link-monitor/",
+  "scope": "/call-link-monitor/",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#134e8a",
+  "icons": [
+    {
+      "src": "icon.png?v=terminal",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
